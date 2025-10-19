@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login & Calculator</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #ff9966, #ff5e62); /* one-line gradient */
+      color: white;
+      margin-top: 50px;
+    }
+    form, .calculator {
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      border-radius: 10px;
+      width: 280px;
+      margin: 20px auto;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+    input[type="button"], input[type="submit"] {
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    input[type="button"]:hover, input[type="submit"]:hover {
+      background: #555;
+    }
+  </style>
+
+  <script>
+    // ---------- FORM VALIDATION ----------
+    function validateForm() {
+      let name = document.forms["login"]["fname"].value;
+      let age = document.forms["login"]["age"].value;
+
+      if (name == "") {
+        alert("Please enter your name");
+        return false;
+      }
+      if (age == "" || age < 18) {
+        alert("You must be 18 or older");
+        return false;
+      }
+      alert("Login Successful!");
+      document.getElementById("calc").style.display = "block";
+      return false; // prevents refresh
+    }
+
+    // ---------- CALCULATOR ----------
+    function addValue(v) {
+      document.getElementById("result").value += v;
+    }
+    function clearScreen() {
+      document.getElementById("result").value = "";
+    }
+    function calculate() {
+      try {
+        document.getElementById("result").value = eval(document.getElementById("result").value);
+      } catch {
+        document.getElementById("result").value = "Error";
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <h2>Login Form</h2>
+  <form name="login" onsubmit="return validateForm()">
+    <input type="text" name="fname" placeholder="Enter Name"><br>
+    <input type="number" name="age" placeholder="Enter Age"><br>
+    <input type="submit" value="Login">
+  </form>
+
+  <!-- Calculator -->
+  <div id="calc" class="calculator" style="display:none;">
+    <h3>Calculator</h3>
+    <input type="text" id="result" readonly><br>
+    <input type="button" value="1" onclick="addValue('1')">
+    <input type="button" value="2" onclick="addValue('2')">
+    <input type="button" value="3" onclick="addValue('3')"><br>
+    <input type="button" value="4" onclick="addValue('4')">
+    <input type="button" value="5" onclick="addValue('5')">
+    <input type="button" value="6" onclick="addValue('6')"><br>
+    <input type="button" value="7" onclick="addValue('7')">
+    <input type="button" value="8" onclick="addValue('8')">
+    <input type="button" value="9" onclick="addValue('9')"><br>
+    <input type="button" value="0" onclick="addValue('0')">
+    <input type="button" value="+" onclick="addValue('+')">
+    <input type="button" value="-" onclick="addValue('-')"><br>
+    <input type="button" value="*" onclick="addValue('*')">
+    <input type="button" value="/" onclick="addValue('/')">
+    <input type="button" value="=" onclick="calculate()"><br>
+    <input type="button" value="C" onclick="clearScreen()">
+  </div>
+</body>
+</html>
